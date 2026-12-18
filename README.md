@@ -12,10 +12,7 @@ Tested with Blender 5.3, Linux Mint 22.3 and Cinnamon X11. Version 0.3.1 targets
 ## Setup
 
 1. Run `bash scripts/diagnose.sh` to inspect devices and permissions. You need the Xorg Wacom driver, xsetwacom, xinput, xprop and xmodmap. The current user needs access to the tablet's wacom_led sysfs controls. Run Blender as your normal user.
-2. Install the external OLED helper at `~/tools/intuos4-oled/intuos4oled.py`. It is **not bundled**. It must support the following command using system Python, Pillow and DejaVu Sans. This example writes the first label.
-   ```sh
-   /usr/bin/python3 ~/tools/intuos4-oled/intuos4oled.py set -b 0 -t UNDO --font 'DejaVu Sans' --lum 15
-   ```
+2. Follow the [OLED helper setup guide](tools/intuos4-oled/README.md) once. Copy [intuos4oled.py](tools/intuos4-oled/intuos4oled.py) to `~/tools/intuos4-oled/intuos4oled.py`. Blender calls it automatically. Run it manually only for testing with Blender and the manager closed.
 3. In Blender, open Preferences → Add-ons → Install from Disk and select [wacom_blender_context.py](blender_addon/wacom_blender_context.py). Enable **Wacom Intuos4 Context Keys**.
 4. Choose **Edit profile** to customize labels, actions and ring slots. Examples include `key g`, `key +ctrl z -ctrl` and `button 4`. Save Preferences to keep changes.
 
@@ -36,4 +33,4 @@ Run `python3 -m unittest discover -s tests` for offline tests. The hardware test
 env XMODIFIERS=@im=none blender --factory-startup --python-exit-code 1 --python tests/blender_smoke.py
 ```
 
-[MIT License](LICENSE)
+[MIT License](LICENSE) for the add-on. The bundled OLED helper by San Vu Ngoc is distributed separately under [GPLv3](tools/intuos4-oled/LICENSE-GPL-3.0.txt).
